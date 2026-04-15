@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payroll-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payroll
+  template:
+    metadata:
+      labels:
+        app: payroll
+    spec:
+      containers:
+      - name: payroll
+        image: 23mis0389/payroll-system:latest
+        ports:
+        - containerPort: 8080
